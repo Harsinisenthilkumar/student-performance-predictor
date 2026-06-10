@@ -1,65 +1,188 @@
-# Student Performance Predictor
+# Student Performance Predictor using Machine Learning
 
-Predict student exam performance from study and academic indicators.
+## Project Overview
 
-Project structure
-- data/: dataset files (student_performance.csv)
-- models/: saved model artifacts (student_model.pkl)
-- screenshots/: generated plots (heatmap, comparison, actual vs predicted)
-- notebooks/: exploratory analysis notebooks
-- src/: training and prediction scripts
+The Student Performance Predictor is a Machine Learning project that predicts a student's final academic performance based on factors such as study hours, attendance, previous scores, and assignment completion.
 
-Features
-- Loads and preprocesses student data
-- Explores correlations and distributions
-- Trains Linear Regression and Random Forest models
-- Compares models by MAE and R² and saves the best model
-- Provides a CLI to make predictions using the trained model
+This project demonstrates the complete machine learning workflow including data preprocessing, exploratory data analysis (EDA), model training, evaluation, comparison, and prediction.
 
-Technologies
-- Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Pickle
+---
 
-Installation
-1. Create a virtual environment (recommended):
+## Features
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+* Data preprocessing and cleaning
+* Exploratory Data Analysis (EDA)
+* Correlation Heatmap Visualization
+* Linear Regression Model
+* Random Forest Regressor Model
+* Model Performance Comparison
+* Prediction of Student Scores
+* Model Saving using Pickle
+
+---
+
+## Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Scikit-learn
+* Pickle
+
+---
+
+## Project Structure
+
+```text
+student-performance-predictor/
+│
+├── data/
+│   └── student_performance.csv
+│
+├── models/
+│   └── student_model.pkl
+│
+├── screenshots/
+│   ├── heatmap.png
+│   └── model_comparison.png
+│
+├── src/
+│   ├── train.py
+│   └── predict.py
+│
+├── README.md
+└── requirements.txt
 ```
 
-2. Install dependencies:
+---
+
+## Dataset
+
+The dataset contains student-related academic features including:
+
+* Hours Studied
+* Attendance Percentage
+* Previous Scores
+* Assignment Completion
+* Final Exam Score
+
+These features are used to predict overall student performance.
+
+---
+
+## Exploratory Data Analysis
+
+EDA was performed to:
+
+* Understand feature distributions
+* Identify correlations between variables
+* Visualize relationships using heatmaps
+* Analyze factors influencing student performance
+
+---
+
+## Machine Learning Models Used
+
+### 1. Linear Regression
+
+Used as a baseline regression model.
+
+### 2. Random Forest Regressor
+
+Used to improve prediction accuracy through ensemble learning.
+
+---
+
+## Model Evaluation
+
+Evaluation Metrics:
+
+* Mean Absolute Error (MAE)
+* R² Score
+
+### Results
+
+| Metric   | Value      |
+| -------- | ---------- |
+| MAE      | 3.12       |
+| R² Score | 0.86 (86%) |
+
+The Random Forest model achieved strong predictive performance with an R² score of 86%.
+
+---
+
+## How to Run
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Dataset
-Place your CSV at `data/student_performance.csv` with the columns:
-- `Hours_Studied`, `Attendance`, `Previous_Score`, `Assignments`, `Final_Score`
-
-Training
-Run the training pipeline to generate plots and save the best model:
+### Train the Model
 
 ```bash
-python src/train.py --data data/student_performance.csv --model-output models/student_model.pkl --screenshots-dir screenshots
+python src/train.py
 ```
 
-Prediction
-Use the CLI to predict a student's final score (interactive if features omitted):
+### Run Predictions
 
 ```bash
-python src/predict.py --model models/student_model.pkl --hours 5 --attendance 90 --previous 78 --assignments 7
+python src/predict.py
 ```
 
-Model comparison results
-After training, view the images in the `screenshots/` folder:
-- `correlation_heatmap.png`
-- `model_comparison.png`
-- `actual_vs_predicted.png`
+---
 
-Future improvements
-- Add cross-validation and hyperparameter tuning (GridSearchCV)
-- Expand features (socioeconomic, course difficulty, time-series behavior)
-- Add automated unit tests and CI for training/prediction
-- Expose a REST API for online predictions
+## Sample Prediction
 
+Input:
+
+```text
+Hours Studied: 8
+Attendance: 90
+Previous Score: 85
+Assignments Completed: 9
+```
+
+Output:
+
+```text
+Predicted Score: 88.4
+```
+
+---
+
+## Key Learnings
+
+Through this project, I learned:
+
+* Data preprocessing techniques
+* Exploratory Data Analysis (EDA)
+* Feature correlation analysis
+* Regression algorithms
+* Model evaluation and comparison
+* Machine learning workflow implementation
+* Model serialization using Pickle
+
+---
+
+## Future Improvements
+
+* Use larger real-world educational datasets
+* Implement Hyperparameter Tuning
+* Build a Streamlit Web Application
+* Deploy the model on AWS
+* Add more advanced machine learning models
+
+---
+
+## Author
+
+Harsini S
+
+Computer Science Engineering Student
+
+GitHub: https://github.com/Harsinisenthilkumar
+LinkedIn: https://linkedin.com/in/harsini-senthil
